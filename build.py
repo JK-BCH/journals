@@ -6,6 +6,8 @@ from pathlib import Path
 
 import yaml
 
+from collect import page_url
+
 ROOT = Path(__file__).parent
 TODAY = date.today()
 STALE_DAYS = 30  # 상한까지만 읽은 저널에서 이만큼 안 보인 공고는 내린다
@@ -47,7 +49,7 @@ def main():
     for m in read_yaml("manual.yaml"):
         deadline = str(m["deadline"]) if m.get("deadline") else None
         if not deadline or deadline >= TODAY.isoformat():
-            news.append({"id": "m-" + m["title"], "journal": m["journal"], "group": m["group"],
+            news.append({"id": "m-" + m["title"], "journal": m["journal"], "group": m.get("group") or journals[m["journal"]]["group"],
                          "type": m.get("type", "special"), "title": m["title"], "url": m.get("url", ""),
                          "deadline": deadline, "editors": m.get("editors", ""), "mine": True, "isNew": False,
                          "history": [], "manual": True, "note": m.get("note", "")})
@@ -65,7 +67,9 @@ def main():
         "news": sorted(news, key=lambda n: (n["deadline"] or "9", n["journal"])),
         "status": [{"name": k, **v} for k, v in status.items()
                    if v["kind"] != "journal" or journals.get(k, {}).get("type", "manual") != "manual"],
-        "manualJournals": [{"name": j["name"], "url": j["url"]} for j in cfg["journals"] if j["type"] == "manual"],
+        "groups": cfg["groups"],
+        "journals": [{"name": j["name"], "group": j["group"], "auto": j["type"] != "manual", "url": page_url(j),
+                      "open": sum(n["journal"] == j["name"] for n in news)} for j in cfg["journals"]],
     }
     blob = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")
     html = (ROOT / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", blob)

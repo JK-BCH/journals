@@ -45,6 +45,7 @@ button{cursor:pointer}button:hover{background:var(--wash)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px 12px;border-top:1px solid var(--grid);vertical-align:top}tr:first-child th{border-top:0}
 .st{white-space:nowrap}.st::before{content:"●";margin-right:6px;color:var(--good)}.st.bad::before{content:"▲";color:var(--crit)}.st.mid::before{content:"◆";color:var(--warn)}
 details summary{cursor:pointer;padding:12px 14px}
+#journals{display:block;columns:310px;column-gap:12px}#journals .card{break-inside:avoid;margin-bottom:12px}
 .more{margin-top:10px}
 @media(max-width:640px){.row{grid-template-columns:66px 1fr}.row>.date{text-align:right}.row>.body{grid-column:1/-1}.row>.acts{grid-column:1/-1}main{padding:20px 14px 48px}}
 </style>
@@ -65,7 +66,7 @@ details summary{cursor:pointer;padding:12px 14px}
 <h2>저널 소식</h2>
 <div class="filters">
   <input type="search" id="q" placeholder="제목, 저널, 에디터 검색" aria-label="저널 소식 검색">
-  <select id="group" aria-label="분야"><option value="">전체 분야</option><option value="material">재료·바이오소재</option><option value="lung">폐·신생아</option><option value="bio">면역·EV·일반</option></select>
+  <select id="group" aria-label="분야"><option value="">전체 분야</option></select>
   <select id="type" aria-label="유형"><option value="">전체 유형</option><option value="special">스페셜이슈</option><option value="guest">게스트에디터 모집</option><option value="notice">기타</option></select>
   <select id="journal" aria-label="저널"><option value="">전체 저널</option></select>
   <label><input type="checkbox" id="mine">핵심만</label>
@@ -75,6 +76,9 @@ details summary{cursor:pointer;padding:12px 14px}
 <p class="sub" id="count" aria-live="polite"></p>
 <div class="panel" id="news"></div>
 <button class="more" id="more" hidden>더 보기</button>
+
+<h2>보는 저널 <span class="sub" id="jcount"></span></h2>
+<div class="cards" id="journals"></div>
 
 <h2>수집 상태</h2>
 <div class="panel" id="status"></div>
@@ -159,10 +163,18 @@ function status() {
   const order = ["changed","failed","blocked","empty","partial","unwatched","ok"];
   const rows = [...D.status].sort((a,b) => order.indexOf(a.state) - order.indexOf(b.state));
   const bad = rows.filter(r => ["changed","failed","blocked"].includes(r.state)).length;
-  $("status").innerHTML = `<details><summary>자동 수집 ${rows.length}곳 중 확인 필요 ${bad}곳</summary><div style="overflow-x:auto"><table><tr><th>소스</th><th>상태</th><th>마지막 성공</th><th>읽음 → 저장</th><th>내용</th></tr>${rows.map(r => `<tr><td>${link(r.url, r.name)}</td><td><span class="st ${S[r.state][1]}">${S[r.state][0]}</span></td><td>${r.last_ok || "없음"}</td><td>${r.read === undefined ? "" : `${r.read} → ${r.kept}`}</td><td>${esc(r.detail)}</td></tr>`).join("")}</table></div></details>
-    <details style="border-top:1px solid var(--grid)"><summary>수동으로 확인하는 저널 ${D.manualJournals.length}곳</summary><p style="padding:0 14px 6px;margin:0">${D.manualJournals.map(j => link(j.url, j.name)).join(" · ")}</p></details>`;
+  $("status").innerHTML = `<details><summary>자동 수집 ${rows.length}곳 중 확인 필요 ${bad}곳</summary><div style="overflow-x:auto"><table><tr><th>소스</th><th>상태</th><th>마지막 성공</th><th>읽음 → 저장</th><th>내용</th></tr>${rows.map(r => `<tr><td>${link(r.url, r.name)}</td><td><span class="st ${S[r.state][1]}">${S[r.state][0]}</span></td><td>${r.last_ok || "없음"}</td><td>${r.read === undefined ? "" : `${r.read} → ${r.kept}`}</td><td>${esc(r.detail)}</td></tr>`).join("")}</table></div></details>`;
 }
 
+function journals() {
+  const auto = D.journals.filter(j => j.auto).length;
+  $("jcount").textContent = `${D.journals.length}개 중 자동 수집 ${auto}개, 메일로 직접 추가 ${D.journals.length - auto}개`;
+  $("journals").innerHTML = Object.entries(D.groups).map(([k, name]) => { const list = D.journals.filter(j => j.group === k);
+    return `<section class="panel card"><h4>${esc(name)} <span class="sub">${list.length}</span></h4><ul>${list.map(j =>
+      `<li><span>${link(j.url, j.name)}</span><span class="date" style="white-space:nowrap">${j.auto ? `자동 · ${j.open}건` : j.open ? `메일 · ${j.open}건` : "메일"}</span></li>`).join("")}</ul></section>`; }).join("");
+}
+
+$("group").innerHTML += Object.entries(D.groups).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
 $("built").textContent = `갱신 ${D.built}`;
 $("journal").innerHTML += [...new Set(D.news.map(n => n.journal))].sort().map(j => `<option>${esc(j)}</option>`).join("");
 for (const id of ["q","group","type","journal","mine","star","hidden"]) $(id).addEventListener("input", () => { shown = 40; news(); });
@@ -173,7 +185,7 @@ const tip = $("tip"), show = e => { const m = e.target.closest?.("[data-tip]"); 
   tip.textContent = m.dataset.tip; tip.style.display = "block"; const r = m.getBoundingClientRect();
   tip.style.left = Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = r.top - tip.offsetHeight - 4 + "px"; };
 document.addEventListener("pointerover", show); document.addEventListener("focusin", show); document.addEventListener("focusout", () => tip.style.display = "none");
-soon(); timeline(); confs(); news(); status();
+soon(); timeline(); confs(); news(); journals(); status();
 </script>
 </body>
 </html>

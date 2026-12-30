@@ -187,16 +187,6 @@
   "state": "empty",
   "detail": "한 건도 읽지 못함. 공고가 없거나 페이지 구조가 바뀌었을 수 있음"
  },
- "Nature Materials": {
-  "kind": "journal",
-  "url": "https://www.nature.com/nmat/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
-  "read": 130,
-  "kept": 0,
-  "state": "ok",
-  "detail": ""
- },
  "Nature Nanotechnology": {
   "kind": "journal",
   "url": "https://www.nature.com/nnano/collections",
@@ -217,36 +207,6 @@
   "state": "ok",
   "detail": ""
  },
- "Nature Reviews Materials": {
-  "kind": "journal",
-  "url": "https://www.nature.com/natrevmats/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
-  "read": 40,
-  "kept": 0,
-  "state": "ok",
-  "detail": ""
- },
- "Communications Materials": {
-  "kind": "journal",
-  "url": "https://www.nature.com/commsmat/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
-  "read": 96,
-  "kept": 0,
-  "state": "ok",
-  "detail": ""
- },
- "NPG Asia Materials": {
-  "kind": "journal",
-  "url": "https://www.nature.com/am/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
-  "read": 22,
-  "kept": 3,
-  "state": "ok",
-  "detail": ""
- },
  "npj Regenerative Medicine": {
   "kind": "journal",
   "url": "https://www.nature.com/npjregenmed/collections",
@@ -257,16 +217,6 @@
   "state": "ok",
   "detail": ""
  },
- "Bone Research": {
-  "kind": "journal",
-  "url": "https://www.nature.com/boneres/collections",
-  "checked": "2026-12-29",
-  "last_ok": null,
-  "read": 0,
-  "kept": 0,
-  "state": "empty",
-  "detail": "한 건도 읽지 못함. 공고가 없거나 페이지 구조가 바뀌었을 수 있음"
- },
  "Biomaterials Science (RSC 블로그)": {
   "kind": "journal",
   "url": "https://blogs.rsc.org/bm/feed/",
@@ -274,6 +224,16 @@
   "last_ok": "2026-12-29",
   "read": 10,
   "kept": 0,
+  "state": "ok",
+  "detail": ""
+ },
+ "Gene Therapy": {
+  "kind": "journal",
+  "url": "https://www.nature.com/gt/collections",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
+  "read": 25,
+  "kept": 1,
   "state": "ok",
   "detail": ""
  }

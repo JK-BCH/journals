@@ -1,10 +1,9 @@
 # 메일로 받은 소식을 직접 추가하는 곳. 추가한 뒤 build.py를 실행한다.
 # type: special = 스페셜이슈 | guest = 게스트에디터 모집 | notice = 기타
-# group: lung | bio | material    deadline, editors, url, note는 없어도 됨
+# journal이 journals.yaml에 없는 이름이면 group도 적는다. deadline, editors, url, note는 없어도 됨
 #
 # 예시 (맨 앞 #를 지우고 사용):
 # - journal: Advanced Healthcare Materials
-#   group: material
 #   type: guest
 #   title: Guest editors wanted - Immunomodulatory biomaterials
 #   deadline: 2027-02-28

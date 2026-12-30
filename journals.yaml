@@ -2,7 +2,7 @@
 # type: nature | keai | rss  → 자동 수집
 #       manual → 자동 접속이 막힌 곳. 메일이 오면 manual.yaml에 추가.
 # filter: true → 아래 keywords에 맞는 공고만 저장 (공고가 너무 많은 저널용)
-# group: lung | bio | material
+# group: 아래 groups의 키
 
 # Gordon·Keystone 회의와 filter 저널에 적용하는 관심 키워드 (정규식, 대소문자 무시)
 keywords: 'lung|pulmon|respirat|airway|alveol|bronch|neonat|preterm|prematur|macrophage|monocyte|myeloid|innate immun|trained immun|immunometab|extracellular vesicle|exosome|mesenchymal|stromal cell|fibrosis|fibrotic|regenerat|biomaterial|hydrogel|mechanobiolog|mechanotransd|organoid|immunomodulat|inflammation resolution|efferocyt|cell therapy|cell-free'
@@ -17,55 +17,74 @@ meetings:
   - {name: Gordon Research Conferences, type: grc, url: "https://www.grc.org/find-a-conference/?range=current"}
   - {name: Keystone Symposia, type: keystone, url: "https://www.keystonesymposia.org/conferences/conference-listing"}
 
+groups:
+  lung: 폐·신생아
+  cell: 줄기세포·세포치료
+  immune: 면역·EV
+  general: 종합 생의학
+  biomaterial: 바이오소재
+  nano: 나노·약물전달
+  material: 재료 일반
+
 journals:
   # 폐·신생아
-  - {name: Respiratory Research, group: lung, type: manual, url: "https://link.springer.com/journal/12931/collections"}
-  - {name: BMC Pulmonary Medicine, group: lung, type: manual, url: "https://link.springer.com/journal/12890/collections"}
   - {name: Pediatric Research, group: lung, type: nature, code: pr}
   - {name: AJRCCM, group: lung, type: manual, url: "https://www.atsjournals.org/journal/ajrccm"}
   - {name: AJRCMB, group: lung, type: manual, url: "https://www.atsjournals.org/journal/ajrcmb"}
   - {name: AJP-Lung, group: lung, type: manual, url: "https://journals.physiology.org/journal/ajplung"}
+  - {name: Respiratory Research, group: lung, type: manual, url: "https://link.springer.com/journal/12931/collections"}
 
-  # 면역·EV·세포치료·일반
-  - {name: Experimental & Molecular Medicine (EMM), group: bio, type: nature, code: emm}
-  - {name: Cellular & Molecular Immunology, group: bio, type: nature, code: cmi}
-  - {name: Signal Transduction and Targeted Therapy, group: bio, type: nature, code: sigtrans}
-  - {name: Communications Biology, group: bio, type: nature, code: commsbio, filter: true}
-  - {name: Nature Communications, group: bio, type: nature, code: ncomms, filter: true}
-  - {name: Stem Cell Research & Therapy, group: bio, type: manual, url: "https://link.springer.com/journal/13287/collections"}
-  - {name: Cell Communication and Signaling, group: bio, type: manual, url: "https://link.springer.com/journal/12964/collections"}
-  - {name: Journal of Extracellular Vesicles, group: bio, type: manual, url: "https://isevjournals.onlinelibrary.wiley.com/journal/20013078"}
-  - {name: Molecular Therapy, group: bio, type: manual, url: "https://www.cell.com/molecular-therapy-family/molecular-therapy/home"}
+  # 줄기세포·세포치료
+  - {name: npj Regenerative Medicine, group: cell, type: nature, code: npjregenmed}
+  - {name: Gene Therapy, group: cell, type: nature, code: gt}
+  - {name: Cell Stem Cell, group: cell, type: manual, url: "https://www.cell.com/cell-stem-cell/home"}
+  - {name: Stem Cell Reports, group: cell, type: manual, url: "https://www.cell.com/stem-cell-reports/home"}
+  - {name: Stem Cells, group: cell, type: manual, url: "https://academic.oup.com/stmcls"}
+  - {name: Stem Cells Translational Medicine, group: cell, type: manual, url: "https://academic.oup.com/stcltm"}
+  - {name: Stem Cell Research & Therapy, group: cell, type: manual, url: "https://link.springer.com/journal/13287/collections"}
+  - {name: Stem Cell Reviews and Reports, group: cell, type: manual, url: "https://link.springer.com/journal/12015/collections"}
+  - {name: Cytotherapy, group: cell, type: manual, url: "https://www.isct-cytotherapy.org/"}
+  - {name: Molecular Therapy, group: cell, type: manual, url: "https://www.cell.com/molecular-therapy-family/molecular-therapy/home"}
+  - {name: Molecular Therapy Methods & Clinical Development, group: cell, type: manual, url: "https://www.cell.com/molecular-therapy-family/methods/home"}
+  - {name: Cell Regeneration, group: cell, type: manual, url: "https://link.springer.com/journal/13619/collections"}
+  - {name: Regenerative Therapy, group: cell, type: manual, url: "https://www.sciencedirect.com/journal/regenerative-therapy"}
+  - {name: International Journal of Stem Cells, group: cell, type: manual, url: "https://www.ijstemcell.com/"}
 
-  # 재료·바이오소재
-  - {name: Bioactive Materials, group: material, type: keai, code: bioactive-materials}
-  - {name: Smart Materials in Medicine, group: material, type: keai, code: smart-materials-in-medicine}
-  - {name: Engineered Regeneration, group: material, type: manual, url: "https://www.keaipublishing.com/en/journals/engineered-regeneration/"}
-  - {name: Nature Materials, group: material, type: nature, code: nmat}
-  - {name: Nature Nanotechnology, group: material, type: nature, code: nnano}
-  - {name: Nature Biomedical Engineering, group: material, type: nature, code: natbiomedeng}
-  - {name: Nature Reviews Materials, group: material, type: nature, code: natrevmats}
-  - {name: Communications Materials, group: material, type: nature, code: commsmat, filter: true}
-  - {name: NPG Asia Materials, group: material, type: nature, code: am}
-  - {name: npj Regenerative Medicine, group: material, type: nature, code: npjregenmed}
-  - {name: Bone Research, group: material, type: nature, code: boneres}
-  - {name: Journal of Nanobiotechnology, group: material, type: manual, url: "https://link.springer.com/journal/12951/collections"}
-  - {name: Tissue Engineering and Regenerative Medicine, group: material, type: manual, url: "https://link.springer.com/journal/13770/collections"}
-  - {name: Bio-Design and Manufacturing, group: material, type: manual, url: "https://link.springer.com/journal/42242/collections"}
-  - {name: Nano-Micro Letters, group: material, type: manual, url: "https://link.springer.com/journal/40820/collections"}
-  - {name: Advanced Fiber Materials, group: material, type: manual, url: "https://link.springer.com/journal/42765/collections"}
-  - {name: Biomaterials Science (RSC 블로그), group: material, type: rss, url: "https://blogs.rsc.org/bm/feed/"}
-  - {name: Biomaterials, group: material, type: manual, url: "https://www.sciencedirect.com/journal/biomaterials"}
-  - {name: Acta Biomaterialia, group: material, type: manual, url: "https://www.sciencedirect.com/journal/acta-biomaterialia"}
-  - {name: Materials Today Bio, group: material, type: manual, url: "https://www.sciencedirect.com/journal/materials-today-bio"}
-  - {name: Journal of Controlled Release, group: material, type: manual, url: "https://www.sciencedirect.com/journal/journal-of-controlled-release"}
+  # 면역·EV
+  - {name: Cellular & Molecular Immunology, group: immune, type: nature, code: cmi}
+  - {name: Journal of Extracellular Vesicles, group: immune, type: manual, url: "https://isevjournals.onlinelibrary.wiley.com/journal/20013078"}
+  - {name: Cell Communication and Signaling, group: immune, type: manual, url: "https://link.springer.com/journal/12964/collections"}
+
+  # 종합 생의학
+  - {name: Experimental & Molecular Medicine (EMM), group: general, type: nature, code: emm}
+  - {name: Signal Transduction and Targeted Therapy, group: general, type: nature, code: sigtrans}
+  - {name: Nature Communications, group: general, type: nature, code: ncomms, filter: true}
+  - {name: Communications Biology, group: general, type: nature, code: commsbio, filter: true}
+
+  # 바이오소재
+  - {name: Bioactive Materials, group: biomaterial, type: keai, code: bioactive-materials}
+  - {name: Nature Biomedical Engineering, group: biomaterial, type: nature, code: natbiomedeng}
+  - {name: Biomaterials Science (RSC 블로그), group: biomaterial, type: rss, url: "https://blogs.rsc.org/bm/feed/"}
+  - {name: Smart Materials in Medicine, group: biomaterial, type: keai, code: smart-materials-in-medicine}
+  - {name: Biomaterials, group: biomaterial, type: manual, url: "https://www.sciencedirect.com/journal/biomaterials"}
+  - {name: Acta Biomaterialia, group: biomaterial, type: manual, url: "https://www.sciencedirect.com/journal/acta-biomaterialia"}
+  - {name: Materials Today Bio, group: biomaterial, type: manual, url: "https://www.sciencedirect.com/journal/materials-today-bio"}
+  - {name: Advanced Healthcare Materials, group: biomaterial, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/21922659"}
+  - {name: Biomaterials Research, group: biomaterial, type: manual, url: "https://spj.science.org/journal/bmr"}
+  - {name: Biofabrication, group: biomaterial, type: manual, url: "https://iopscience.iop.org/journal/1758-5090"}
+  - {name: ACS Biomaterials Science & Engineering, group: biomaterial, type: manual, url: "https://pubs.acs.org/journal/abseba"}
+  - {name: Tissue Engineering and Regenerative Medicine, group: biomaterial, type: manual, url: "https://link.springer.com/journal/13770/collections"}
+  - {name: Engineered Regeneration, group: biomaterial, type: manual, url: "https://www.keaipublishing.com/en/journals/engineered-regeneration/"}
+  - {name: Bio-Design and Manufacturing, group: biomaterial, type: manual, url: "https://link.springer.com/journal/42242/collections"}
+
+  # 나노·약물전달
+  - {name: Nature Nanotechnology, group: nano, type: nature, code: nnano}
+  - {name: Journal of Controlled Release, group: nano, type: manual, url: "https://www.sciencedirect.com/journal/journal-of-controlled-release"}
+  - {name: Journal of Nanobiotechnology, group: nano, type: manual, url: "https://link.springer.com/journal/12951/collections"}
+  - {name: ACS Nano, group: nano, type: manual, url: "https://pubs.acs.org/journal/ancac3"}
+
+  # 재료 일반
+  - {name: Advanced Science, group: material, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/21983844"}
   - {name: Advanced Materials, group: material, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/15214095"}
   - {name: Advanced Functional Materials, group: material, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/16163028"}
-  - {name: Advanced Healthcare Materials, group: material, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/21922659"}
-  - {name: Advanced Science, group: material, type: manual, url: "https://advanced.onlinelibrary.wiley.com/journal/21983844"}
   - {name: Small, group: material, type: manual, url: "https://onlinelibrary.wiley.com/journal/16136829"}
-  - {name: ACS Nano, group: material, type: manual, url: "https://pubs.acs.org/journal/ancac3"}
-  - {name: ACS Applied Materials & Interfaces, group: material, type: manual, url: "https://pubs.acs.org/journal/aamick"}
-  - {name: ACS Biomaterials Science & Engineering, group: material, type: manual, url: "https://pubs.acs.org/journal/abseba"}
-  - {name: Biofabrication, group: material, type: manual, url: "https://iopscience.iop.org/journal/1758-5090"}
-  - {name: Biomaterials Research, group: material, type: manual, url: "https://spj.science.org/journal/bmr"}

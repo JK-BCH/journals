@@ -363,45 +363,6 @@
   "history": [],
   "type": "special"
  },
- "a8446f7a5d98": {
-  "title": "Fundamentals and applications of 2D perovskites, transition metal dichalcogenides, and their hybrid heterostructures",
-  "url": "https://www.nature.com/collections/eejhihhgcj",
-  "summary": "This Collection focuses on advancing the synthesis, growth, and understanding of 2D perovskites and TMDs, emphasizing their interfacial physics, defect engineering, and tunable properties for next-generation optoelectronic, photonic, and quantum device applications.",
-  "id": "a8446f7a5d98",
-  "source": "NPG Asia Materials",
-  "last_seen": "2026-12-29",
-  "closed": false,
-  "first_seen": "2026-12-29",
-  "baseline": true,
-  "history": [],
-  "type": "special"
- },
- "6876243d5ac0": {
-  "title": "Quantum Materials for Quantum Technologies",
-  "url": "https://www.nature.com/collections/jiibabbgij",
-  "summary": "This Collection focuses on advances in quantum materials for quantum technologies, covering synthesis, design, and integration to improve qubit performance and scalability.",
-  "id": "6876243d5ac0",
-  "source": "NPG Asia Materials",
-  "last_seen": "2026-12-29",
-  "closed": false,
-  "first_seen": "2026-12-29",
-  "baseline": true,
-  "history": [],
-  "type": "special"
- },
- "40b3cc381f5a": {
-  "title": "Functional Luminescent Materials for Advanced Applications",
-  "url": "https://www.nature.com/collections/fhebcafadf",
-  "summary": "This Collection aims to explore innovative organic luminescence materials and their functions, focusing on breakthroughs in photoluminescence, aggregation-induced emission, and biocompatibility. By advancing our understanding of these materials, we seek to contribute to developments in optoelectronics, energy efficiency, and bioimaging applications, paving the way for sustainable solutions in materials science.",
-  "id": "40b3cc381f5a",
-  "source": "NPG Asia Materials",
-  "last_seen": "2026-12-29",
-  "closed": false,
-  "first_seen": "2026-12-29",
-  "baseline": true,
-  "history": [],
-  "type": "special"
- },
  "fee7904dcc18": {
   "title": "Macrophages in scar-free repair and regeneration",
   "url": "https://www.nature.com/collections/fhajgaihbd",
@@ -463,6 +424,19 @@
   "last_seen": "2026-12-29",
   "closed": false,
   "first_seen": "2026-12-29",
+  "baseline": true,
+  "history": [],
+  "type": "special"
+ },
+ "4b3cee721a32": {
+  "title": "Unlocking Potential: Harnessing Negative Data to Accelerate CF Research and Therapeutic Development",
+  "url": "https://www.nature.com/collections/ihhcafhece",
+  "summary": "Cystic fibrosis (CF) is a life-shortening genetic disorder caused by mutations in the cystic fibrosis transmembrane conductance regulator (CFTR) gene. Over the past decade, the U.S. Food and Drug Administration (FDA) has approved four mutation-targeted therapies that enhance the function of the CFTR protein. These therapies have significantly improved the overall quality of life for many people with cystic fibrosis. However, it is essential to note that roughly 10% of people with CF do not benefit from these approved modulator therapies—whether due to ineligible genetic mutations, side effects, or suboptimal response—and continue to face a substantial disease burden, which affects both their physical and mental health. Gene therapy shows great promise as a potential cure for cystic fibrosis. However, past challenges in this field underline the critical importance of ensuring safety in developing gene therapies. Additionally, safety is a significant concern for individuals with CF participating in clinical trials, as highlighted by the \"Final 10% Survey\" conducted by Emily's Entourage in 2021 and 2022. Negative results are a crucial source of information regarding the safety and effectiveness of gene therapies. Negative results are findings that do not show statistical significance or fail to confirm the hypothesis despite thorough experimentation. The failure to publish negative results leads to research teams repeating studies that have already shown no effect or side effects, costing time and resources that could have been allocated to a different treatment. Moreover, the lack of published negative results impacts patients who do not see clinical trials demonstrating adverse events published in peer-reviewed journals. Sharing these results is vital to prevent harm to future patients participating in a duplicate trial. For this Special Issue, we encourage researchers to submit brief communications reporting negative results from early-stage, pre-clinical, and clinical gene therapy studies focused on CF. By highlighting these findings, we can foster transparency in research and advance gene therapy for cystic fibrosis. References: 1. Emily’s Entourage. The Final 10% Survey Report [Internet]. [cited 2024 Aug 3]. Available from: https://www.emilysentourage.org/wp-content/uploads/ee-final-10-percent-survey.pdf 2. Kramer-Golinkoff E, Camacho A, Kramer L, Taylor-Cousar JL. A survey: Understanding the health and perspectives of people with CF not benefiting from CFTR modulators. Pediatr Pulmonol. 2022;57(5).",
+  "id": "4b3cee721a32",
+  "source": "Gene Therapy",
+  "last_seen": "2026-12-30",
+  "closed": false,
+  "first_seen": "2026-12-30",
   "baseline": true,
   "history": [],
   "type": "special"
