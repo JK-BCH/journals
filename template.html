@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학회·저널 일정</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#6f6d68;--grid:#e1e0d9;--axis:#c3c2b7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--crit:#d03b3b;--warn:#fab219;--good:#0ca30c;--wash:#efeee9}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#9b9993;--grid:#2c2c2a;--axis:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--wash:#262624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:40px 0 12px}h3{font-size:14px;margin:20px 0 8px;color:var(--ink2)}
+a{color:inherit;text-decoration-color:var(--axis);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.sub{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--grid);border-radius:8px}
+.row{display:grid;grid-template-columns:74px 104px 1fr auto;gap:12px;padding:11px 14px;align-items:baseline;border-top:1px solid var(--grid)}
+.row:first-child{border-top:0}
+.dday{font-weight:650;font-variant-numeric:tabular-nums}.dday.hot::before{content:"! ";color:var(--crit)}
+.date{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--wash);color:var(--ink2);margin-right:5px;white-space:nowrap}
+.tag i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--muted)}
+button,select,input{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:5px 10px;min-height:34px}
+button{cursor:pointer}button:hover{background:var(--wash)}
+.act{border:0;background:none;padding:0 7px;color:var(--muted);min-height:28px}.act[aria-pressed=true]{color:var(--ink);font-weight:650}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.filters input[type=search]{flex:1;min-width:160px}
+.filters select{max-width:220px}.filters label{display:flex;gap:6px;align-items:center;font-size:14px}.filters input[type=checkbox]{min-height:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.card{padding:14px}.card h4{margin:0 0 2px;font-size:15px}.card ul{list-style:none;margin:9px 0;padding:0}
+.card li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0}.card li.past{color:var(--muted);text-decoration:line-through}
+.card p{margin:8px 0;font-size:13px;color:var(--ink2)}
+.tlwrap{overflow-x:auto;padding:14px}.tl{min-width:760px;position:relative}
+.tlrow{display:grid;grid-template-columns:190px 1fr;align-items:center;min-height:28px;font-size:13px}
+.track{position:relative;height:28px;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px)}
+.mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border:0;background:none;padding:0;min-height:0;display:grid;place-items:center}
+.mark:hover{background:none}.mark::before{content:"";width:10px;height:10px;background:var(--s2);transform:rotate(45deg);box-shadow:0 0 0 2px var(--surface)}
+.mark.meet{width:auto;transform:translateY(-50%);min-width:14px}.mark.meet::before{width:100%;height:12px;border-radius:4px;transform:none;background:var(--s1)}
+.months{position:relative;height:20px;color:var(--muted);font-size:12px}.months span{position:absolute;padding-left:4px;white-space:nowrap}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-bottom:8px}.legend i{display:inline-block;margin-right:6px}
+.lm{width:18px;height:10px;border-radius:3px;background:var(--s1)}.ld{width:9px;height:9px;background:var(--s2);transform:rotate(45deg)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--page);padding:5px 9px;border-radius:5px;font-size:13px;display:none;z-index:9;max-width:280px}
+.empty{padding:16px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px 12px;border-top:1px solid var(--grid);vertical-align:top}tr:first-child th{border-top:0}
+.st{white-space:nowrap}.st::before{content:"●";margin-right:6px;color:var(--good)}.st.bad::before{content:"▲";color:var(--crit)}.st.mid::before{content:"◆";color:var(--warn)}
+details summary{cursor:pointer;padding:12px 14px}
+.more{margin-top:10px}
+@media(max-width:640px){.row{grid-template-columns:66px 1fr}.row>.date{text-align:right}.row>.body{grid-column:1/-1}.row>.acts{grid-column:1/-1}main{padding:20px 14px 48px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>학회·저널 일정</h1><span class="sub" id="built"></span></header>
+
+<h2>마감 임박 <span class="sub">앞으로 60일. 저널은 핵심 공고만</span></h2>
+<div class="panel" id="soon"></div>
+
+<h2>학회</h2>
+<div class="panel tlwrap"><div class="legend"><span><i class="lm"></i>개최 기간</span><span><i class="ld"></i>초록·등록 마감</span></div><div class="tl" id="tl"></div></div>
+<div id="confs"></div>
+<h3>Gordon·Keystone 중 관련 회의</h3>
+<div class="panel" id="meetings"></div>
+
+<h2>저널 소식</h2>
+<div class="filters">
+  <input type="search" id="q" placeholder="제목, 저널, 에디터 검색" aria-label="저널 소식 검색">
+  <select id="group" aria-label="분야"><option value="">전체 분야</option><option value="material">재료·바이오소재</option><option value="lung">폐·신생아</option><option value="bio">면역·EV·일반</option></select>
+  <select id="type" aria-label="유형"><option value="">전체 유형</option><option value="special">스페셜이슈</option><option value="guest">게스트에디터 모집</option><option value="notice">기타</option></select>
+  <select id="journal" aria-label="저널"><option value="">전체 저널</option></select>
+  <label><input type="checkbox" id="mine">핵심만</label>
+  <label><input type="checkbox" id="star">관심만</label>
+  <label><input type="checkbox" id="hidden">숨긴 항목</label>
+</div>
+<p class="sub" id="count" aria-live="polite"></p>
+<div class="panel" id="news"></div>
+<button class="more" id="more" hidden>더 보기</button>
+
+<h2>수집 상태</h2>
+<div class="panel" id="status"></div>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const now = new Date(); now.setHours(0,0,0,0);
+const left = s => Math.round((day(s) - now) / 864e5);
+const dday = s => { const n = left(s); return n === 0 ? "D-day" : n > 0 ? "D-" + n : "지남"; };
+const md = s => { const d = day(s); return `${d.getMonth()+1}/${d.getDate()}`; };
+const ymd = s => `${day(s).getFullYear()}.${md(s)}`;
+const link = (u, t) => /^https?:/.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+const TYPE = {special:"스페셜이슈", guest:"게스트에디터 모집", notice:"기타"};
+const STATUS = {official:"공식 확인", thirdparty:"제3자 정보", tba:"일정 미발표"};
+
+const store = k => { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch { return new Set(); } };
+const stars = store("mr-star"), hides = store("mr-hide");
+const toggle = (set, k, id) => { set.has(id) ? set.delete(id) : set.add(id); try { localStorage.setItem(k, JSON.stringify([...set])); } catch {} };
+const acts = id => `<div class="acts"><button class="act" data-star="${esc(id)}" aria-pressed="${stars.has(id)}">${stars.has(id) ? "★ 관심" : "☆ 관심"}</button><button class="act" data-hide="${esc(id)}" aria-pressed="${hides.has(id)}">${hides.has(id) ? "숨김 해제" : "숨김"}</button></div>`;
+
+function soon() {
+  const rows = [];
+  for (const c of D.conferences) for (const d of c.deadlines || [])
+    rows.push({date:d.date, id:null, html:`<span class="tag"><i style="background:var(--s1)"></i>학회</span>${link(c.url, c.name + " " + c.edition)} · ${esc(d.label)}${d.note ? ` <span class="sub">${esc(d.note)}</span>` : ""}`});
+  for (const n of D.news) if (n.mine && n.deadline && !hides.has(n.id))
+    rows.push({date:n.deadline, id:n.id, html:`<span class="tag"><i style="background:var(--s3)"></i>${esc(TYPE[n.type])}</span>${link(n.url, n.title)} <span class="sub">${esc(n.journal)}</span>`});
+  const list = rows.filter(r => left(r.date) >= 0 && left(r.date) <= 60).sort((a,b) => a.date.localeCompare(b.date) || (a.id ? 1 : 0) - (b.id ? 1 : 0));
+  const conf = list.filter(r => !r.id), jour = list.filter(r => r.id);
+  const draw = r => `<div class="row"><span class="dday ${left(r.date) <= 14 ? "hot" : ""}">${dday(r.date)}</span><span class="date">${ymd(r.date)}</span><div class="body">${r.html}</div>${r.id ? acts(r.id) : "<span></span>"}</div>`;
+  $("soon").innerHTML = (conf.map(draw).join("") || '<p class="empty">60일 안에 학회 마감이 없습니다.</p>') +
+    (jour.length ? `<details class="row" style="display:block;padding:0" ${soon.open ? "open" : ""}><summary>저널 마감 ${jour.length}건</summary>${jour.map(draw).join("")}</details>` : "");
+  const det = $("soon").querySelector("details"); if (det) det.ontoggle = () => soon.open = det.open;
+}
+
+function timeline() {
+  const start = new Date(now.getFullYear(), now.getMonth(), 1), end = new Date(now.getFullYear(), now.getMonth()+13, 1), span = end - start;
+  const pos = d => (d - start) / span * 100;
+  let months = "", lines = [];
+  for (let i = 0; i < 13; i++) { const d = new Date(start.getFullYear(), start.getMonth()+i, 1);
+    months += `<span style="left:${pos(d)}%">${d.getMonth() === 0 || i === 0 ? "'" + String(d.getFullYear()).slice(2) + " " : ""}${d.getMonth()+1}월</span>`;
+    lines.push(`linear-gradient(var(--grid),var(--grid)) ${pos(d) / (100) * 100}% 0/1px 100% no-repeat`); }
+  const rows = D.conferences.filter(c => c.start && day(c.end) >= now && day(c.start) < end).sort((a,b) => a.start.localeCompare(b.start)).map(c => {
+    const a = pos(day(c.start)), w = Math.max(pos(day(c.end)) + 100*864e5/span - a, 1.2);
+    const tip = `${c.name}: ${ymd(c.start)}–${md(c.end)}, ${c.place}`;
+    let m = `<button class="mark meet" style="left:${a}%;width:${w}%" data-tip="${esc(tip)}" aria-label="${esc(tip)}"></button>`;
+    for (const d of c.deadlines || []) if (d.kind !== "info" && day(d.date) >= now && day(d.date) < end) { const t = `${d.label} 마감 ${ymd(d.date)}`;
+      m += `<button class="mark" style="left:${pos(day(d.date))}%" data-tip="${esc(t)}" aria-label="${esc(c.name + " " + t)}"></button>`; }
+    return `<div class="tlrow"><span>${esc(c.name.replace(/ (International Conference|Annual Meeting|Annual Congress)$/, ""))}</span><div class="track" style="background:${lines.join(",")}">${m}</div></div>`;
+  }).join("");
+  $("tl").innerHTML = `<div class="tlrow"><span></span><div class="months">${months}</div></div>${rows}`;
+}
+
+function confs() {
+  const card = c => `<article class="panel card"><h4>${link(c.url, c.name)}</h4>
+    <div class="date">${c.start ? `${ymd(c.start)}–${md(c.end)} · ${esc(c.place)}` : `${esc(c.edition)}년 일정 미발표`}</div>
+    <ul>${(c.deadlines || []).map(d => `<li class="${left(d.date) < 0 ? "past" : ""}"><span>${esc(d.label)}</span><span class="date">${ymd(d.date)}${left(d.date) >= 0 ? " · " + dday(d.date) : ""}</span></li>`).join("")}</ul>
+    ${c.note ? `<p>${esc(c.note)}</p>` : ""}
+    <span class="tag">${STATUS[c.status]}</span>${c.watchState === "changed" ? '<span class="tag"><i style="background:var(--crit)"></i>페이지 변경됨, 확인 필요</span>' : ["blocked","failed","unwatched"].includes(c.watchState) ? '<span class="tag">자동 감시 안 됨</span>' : ""}</article>`;
+  $("confs").innerHTML = [["main","주력"],["korea","국내 개최 국제학회"],["candidate","참여 후보"]].map(([t,n]) =>
+    `<h3>${n}</h3><div class="cards">${D.conferences.filter(c => c.tier === t).map(card).join("")}</div>`).join("");
+  $("meetings").innerHTML = D.meetings.map(m => `<div class="row"><span class="dday">${m.start ? dday(m.start) : ""}</span><span class="date">${m.start ? `${ymd(m.start)}–${md(m.end)}` : "날짜 미정"}</span><div class="body">${m.isNew ? '<span class="tag">신규</span>' : ""}${link(m.url, m.title)}<div class="sub">${esc(m.source.split(" ")[0])} · ${esc(m.place)}</div></div><span></span></div>`).join("") || '<p class="empty">관련 회의가 없습니다.</p>';
+}
+
+let shown = 40;
+function news() {
+  const q = $("q").value.trim().toLowerCase(), g = $("group").value, t = $("type").value, j = $("journal").value;
+  const list = D.news.filter(n => hides.has(n.id) === $("hidden").checked && (!g || n.group === g) && (!t || n.type === t) && (!j || n.journal === j) &&
+    (!$("mine").checked || n.mine) && (!$("star").checked || stars.has(n.id)) && (!q || `${n.title} ${n.journal} ${n.editors}`.toLowerCase().includes(q)));
+  $("count").textContent = `${list.length}건, 마감 빠른 순`;
+  $("news").innerHTML = list.slice(0, shown).map(n => `<div class="row"><span class="dday ${n.deadline && left(n.deadline) <= 14 ? "hot" : ""}">${n.deadline ? dday(n.deadline) : "–"}</span><span class="date">${n.deadline ? ymd(n.deadline) : "마감 미표시"}</span>
+    <div class="body">${n.isNew ? '<span class="tag">신규</span>' : ""}${n.type !== "special" ? `<span class="tag">${TYPE[n.type]}</span>` : ""}${link(n.url, n.title)}<div class="sub">${esc(n.journal)}${n.editors ? " · " + esc(n.editors) : ""}${n.manual ? " · 직접 추가" : ""}${n.note ? " · " + esc(n.note) : ""}${n.history.filter(h => h.field === "deadline").slice(-1).map(h => ` · 마감 변경 ${h.from || "없음"} → ${h.to || "없음"}`).join("")}</div></div>${acts(n.id)}</div>`).join("")
+    || `<p class="empty">${t === "guest" ? "등록된 모집 공고가 없습니다. 메일로 받으면 manual.yaml에 추가하세요." : "조건에 맞는 소식이 없습니다."}</p>`;
+  $("more").hidden = list.length <= shown;
+}
+
+function status() {
+  const S = {ok:["정상",""], partial:["일부만 읽음","mid"], empty:["0건","mid"], changed:["페이지 변경됨","bad"], failed:["실패","bad"], blocked:["접속 차단","bad"], unwatched:["감시 안 함","mid"]};
+  const order = ["changed","failed","blocked","empty","partial","unwatched","ok"];
+  const rows = [...D.status].sort((a,b) => order.indexOf(a.state) - order.indexOf(b.state));
+  const bad = rows.filter(r => ["changed","failed","blocked"].includes(r.state)).length;
+  $("status").innerHTML = `<details><summary>자동 수집 ${rows.length}곳 중 확인 필요 ${bad}곳</summary><div style="overflow-x:auto"><table><tr><th>소스</th><th>상태</th><th>마지막 성공</th><th>읽음 → 저장</th><th>내용</th></tr>${rows.map(r => `<tr><td>${link(r.url, r.name)}</td><td><span class="st ${S[r.state][1]}">${S[r.state][0]}</span></td><td>${r.last_ok || "없음"}</td><td>${r.read === undefined ? "" : `${r.read} → ${r.kept}`}</td><td>${esc(r.detail)}</td></tr>`).join("")}</table></div></details>
+    <details style="border-top:1px solid var(--grid)"><summary>수동으로 확인하는 저널 ${D.manualJournals.length}곳</summary><p style="padding:0 14px 6px;margin:0">${D.manualJournals.map(j => link(j.url, j.name)).join(" · ")}</p></details>`;
+}
+
+$("built").textContent = `갱신 ${D.built}`;
+$("journal").innerHTML += [...new Set(D.news.map(n => n.journal))].sort().map(j => `<option>${esc(j)}</option>`).join("");
+for (const id of ["q","group","type","journal","mine","star","hidden"]) $(id).addEventListener("input", () => { shown = 40; news(); });
+$("more").onclick = () => { shown += 40; news(); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-star],[data-hide]"); if (!b) return;
+  b.dataset.star !== undefined ? toggle(stars, "mr-star", b.dataset.star) : toggle(hides, "mr-hide", b.dataset.hide); soon(); news(); });
+const tip = $("tip"), show = e => { const m = e.target.closest?.("[data-tip]"); if (!m) return tip.style.display = "none";
+  tip.textContent = m.dataset.tip; tip.style.display = "block"; const r = m.getBoundingClientRect();
+  tip.style.left = Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8)) + "px"; tip.style.top = r.top - tip.offsetHeight - 4 + "px"; };
+document.addEventListener("pointerover", show); document.addEventListener("focusin", show); document.addEventListener("focusout", () => tip.style.display = "none");
+soon(); timeline(); confs(); news(); status();
+</script>
+</body>
+</html>
