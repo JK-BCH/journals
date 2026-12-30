@@ -34,6 +34,7 @@ def is_new(item):
 
 def main():
     cfg = read_yaml("journals.yaml")
+    jcr = read_yaml("impact_factors.yaml")
     status = read_json("status.json")
     topic = re.compile(cfg["core_keywords"], re.I)
     journals = {j["name"]: j for j in cfg["journals"]}
@@ -68,7 +69,8 @@ def main():
         "status": [{"name": k, **v} for k, v in status.items()
                    if v["kind"] != "journal" or journals.get(k, {}).get("type", "manual") != "manual"],
         "groups": cfg["groups"],
-        "journals": [{"name": j["name"], "group": j["group"], "auto": j["type"] != "manual", "url": page_url(j),
+        "jcrYear": jcr["year"],
+        "journals": [{"name": j["name"], "group": j["group"], "auto": j["type"] != "manual", "url": page_url(j), "jcr": jcr["journals"].get(j["name"]),
                       "open": sum(n["journal"] == j["name"] for n in news)} for j in cfg["journals"]],
     }
     blob = json.dumps(data, ensure_ascii=False, default=str).replace("</", "<\\/")

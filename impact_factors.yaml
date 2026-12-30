@@ -1,0 +1,49 @@
+# Clarivate JCR 값. update_if.py가 만들며 직접 고치지 않는다.
+year: 2025
+journals:
+  Pediatric Research: {jif: 3.3, jif5: 3.8, quartile: Q1, rank: 27/190, category: PEDIATRICS}
+  AJRCCM: {jif: 21.7, jif5: 21.2, quartile: Q1, rank: 4/107, category: RESPIRATORY SYSTEM}
+  AJRCMB: {jif: 5.4, jif5: 6.4, quartile: Q1, rank: 15/107, category: RESPIRATORY SYSTEM}
+  AJP-Lung: {jif: 3.8, jif5: 4.2, quartile: Q1, rank: 20/89, category: PHYSIOLOGY}
+  Respiratory Research: {jif: 5.7, jif5: 5.9, quartile: Q1, rank: 13/107, category: RESPIRATORY SYSTEM}
+  npj Regenerative Medicine: {jif: 7.0, jif5: 8.1, quartile: Q1, rank: 5/32, category: CELL & TISSUE ENGINEERING}
+  Gene Therapy: {jif: 5.9, jif5: 5.4, quartile: Q1, rank: 27/192, category: GENETICS & HEREDITY}
+  Cell Stem Cell: {jif: 23.3, jif5: 24.4, quartile: Q1, rank: 1/32, category: CELL & TISSUE ENGINEERING}
+  Stem Cell Reports: {jif: 5.6, jif5: 5.8, quartile: Q1, rank: 7/32, category: CELL & TISSUE ENGINEERING}
+  Stem Cells: {jif: 4.8, jif5: 4.5, quartile: Q1, rank: 19/103, category: HEMATOLOGY}
+  Stem Cells Translational Medicine: {jif: 5.9, jif5: 5.8, quartile: Q1, rank: 6/32, category: CELL & TISSUE ENGINEERING}
+  Stem Cell Research & Therapy: {jif: 7.8, jif5: 8.4, quartile: Q1, rank: 4/32, category: CELL & TISSUE ENGINEERING}
+  Stem Cell Reviews and Reports: {jif: 4.9, jif5: 4.9, quartile: Q2, rank: 52/191, category: 'MEDICINE, RESEARCH & EXPERIMENTAL'}
+  Cytotherapy: {jif: 4.5, jif5: 4.2, quartile: Q1, rank: 22/103, category: HEMATOLOGY}
+  Molecular Therapy: {jif: 11.4, jif5: 12.7, quartile: Q1, rank: 6/192, category: GENETICS & HEREDITY}
+  Molecular Therapy Methods & Clinical Development: {jif: 5.0, jif5: 5.4, quartile: Q2, rank: 49/191, category: 'MEDICINE, RESEARCH & EXPERIMENTAL'}
+  Cell Regeneration: {jif: 5.6, jif5: null, quartile: Q1, rank: 7/32, category: CELL & TISSUE ENGINEERING}
+  Regenerative Therapy: {jif: 4.0, jif5: 4.1, quartile: Q2, rank: 53/130, category: 'ENGINEERING, BIOMEDICAL'}
+  International Journal of Stem Cells: {jif: 2.6, jif5: 3.1, quartile: Q3, rank: 151/207, category: CELL BIOLOGY}
+  Cellular & Molecular Immunology: {jif: 23.9, jif5: 27.6, quartile: Q1, rank: 5/183, category: IMMUNOLOGY}
+  Journal of Extracellular Vesicles: {jif: 21.7, jif5: 20.7, quartile: Q1, rank: 12/207, category: CELL BIOLOGY}
+  Cell Communication and Signaling: {jif: 11.6, jif5: 11.7, quartile: Q1, rank: 29/207, category: CELL BIOLOGY}
+  Experimental & Molecular Medicine (EMM): {jif: 17.5, jif5: 17.8, quartile: Q1, rank: 4/191, category: 'MEDICINE, RESEARCH & EXPERIMENTAL'}
+  Signal Transduction and Targeted Therapy: {jif: 81.2, jif5: 74.6, quartile: Q1, rank: 1/328, category: BIOCHEMISTRY & MOLECULAR BIOLOGY}
+  Nature Communications: {jif: 18.1, jif5: 18.9, quartile: Q1, rank: 8/140, category: MULTIDISCIPLINARY SCIENCES}
+  Communications Biology: {jif: 5.8, jif5: 6.3, quartile: Q1, rank: 9/106, category: BIOLOGY}
+  Bioactive Materials: {jif: 23.6, jif5: 22.2, quartile: Q1, rank: 3/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Nature Biomedical Engineering: {jif: 26.3, jif5: 32.6, quartile: Q1, rank: 2/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Biomaterials Science (RSC 블로그): {jif: 6.1, jif5: 6.1, quartile: Q2, rank: 17/58, category: 'MATERIALS SCIENCE, BIOMATERIALS'}
+  Biomaterials: {jif: 13.6, jif5: 14.0, quartile: Q1, rank: 8/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Acta Biomaterialia: {jif: 10.4, jif5: 11.0, quartile: Q1, rank: 14/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Materials Today Bio: {jif: 11.0, jif5: 11.4, quartile: Q1, rank: 12/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Advanced Healthcare Materials: {jif: 11.0, jif5: 11.4, quartile: Q1, rank: 12/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Biomaterials Research: {jif: 9.8, jif5: 10.8, quartile: Q1, rank: 15/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Biofabrication: {jif: 8.2, jif5: 8.9, quartile: Q1, rank: 18/130, category: 'ENGINEERING, BIOMEDICAL'}
+  ACS Biomaterials Science & Engineering: {jif: 6.0, jif5: 6.1, quartile: Q2, rank: 18/58, category: 'MATERIALS SCIENCE, BIOMATERIALS'}
+  Tissue Engineering and Regenerative Medicine: {jif: 5.1, jif5: 4.9, quartile: Q2, rank: 37/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Bio-Design and Manufacturing: {jif: 7.9, jif5: 8.0, quartile: Q1, rank: 19/130, category: 'ENGINEERING, BIOMEDICAL'}
+  Nature Nanotechnology: {jif: 37.5, jif5: 42.6, quartile: Q1, rank: 7/472, category: 'MATERIALS SCIENCE, MULTIDISCIPLINARY'}
+  Journal of Controlled Release: {jif: 12.4, jif5: 13.1, quartile: Q1, rank: 12/356, category: PHARMACOLOGY & PHARMACY}
+  Journal of Nanobiotechnology: {jif: 15.0, jif5: 14.7, quartile: Q1, rank: 5/180, category: BIOTECHNOLOGY & APPLIED MICROBIOLOGY}
+  ACS Nano: {jif: 17.3, jif5: 17.0, quartile: Q1, rank: 30/472, category: 'MATERIALS SCIENCE, MULTIDISCIPLINARY'}
+  Advanced Science: {jif: 14.1, jif5: 15.6, quartile: Q1, rank: 24/250, category: 'CHEMISTRY, MULTIDISCIPLINARY'}
+  Advanced Materials: {jif: 29.1, jif5: 29.6, quartile: Q1, rank: 4/191, category: 'CHEMISTRY, PHYSICAL'}
+  Advanced Functional Materials: {jif: 19.9, jif5: 19.8, quartile: Q1, rank: 11/250, category: 'CHEMISTRY, MULTIDISCIPLINARY'}
+  Small: {jif: 11.8, jif5: 12.1, quartile: Q1, rank: 16/191, category: 'PHYSICS, APPLIED'}

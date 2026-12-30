@@ -2,47 +2,47 @@
  "ATS International Conference": {
   "kind": "conference",
   "url": "https://site.thoracic.org/conference",
-  "checked": "2026-12-29",
-  "state": "blocked",
-  "last_ok": null,
-  "detail": "사이트가 자동 접속을 허용하지 않음"
+  "checked": "2026-12-30",
+  "state": "ok",
+  "last_ok": "2026-12-30",
+  "detail": ""
  },
  "Pediatric Academic Societies (PAS)": {
   "kind": "conference",
   "url": "https://www.pas-meeting.org/2027-key-dates/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "AHA Scientific Sessions": {
   "kind": "conference",
   "url": "https://professional.heart.org/en/meetings/scientific-sessions",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "ISEV Annual Meeting": {
   "kind": "conference",
   "url": "https://isev.memberclicks.net/isev2027",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "KSBMB International Conference": {
   "kind": "conference",
   "url": "https://conf.ksbmb.or.kr/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "KSMCB International Conference": {
   "kind": "conference",
   "url": "https://www.ksmcb.or.kr/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "unwatched",
   "last_ok": null,
   "detail": ""
@@ -50,7 +50,7 @@
  "KAI International Meeting (대한면역학회)": {
   "kind": "conference",
   "url": "https://www.ksimm.or.kr/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "unwatched",
   "last_ok": null,
   "detail": ""
@@ -58,15 +58,15 @@
  "Grover Conference": {
   "kind": "conference",
   "url": "https://site.thoracic.org/assemblies/pc/the-grover-conference",
-  "checked": "2026-12-29",
-  "state": "blocked",
-  "last_ok": null,
-  "detail": "사이트가 자동 접속을 허용하지 않음"
+  "checked": "2026-12-30",
+  "state": "ok",
+  "last_ok": "2026-12-30",
+  "detail": ""
  },
  "PVRI Annual Congress": {
   "kind": "conference",
   "url": "https://pvrinstitute.org/learning-hub/events/pvri-2027-bangkok",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "unwatched",
   "last_ok": null,
   "detail": ""
@@ -74,34 +74,34 @@
  "ERS Congress": {
   "kind": "conference",
   "url": "https://www.ersnet.org/congress-and-events/congress/abstract-and-clinical-case-submission/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "Hot Topics in Neonatology": {
   "kind": "conference",
   "url": "https://hottopicsinneonatology.nemours.org/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "state": "ok",
-  "last_ok": "2026-12-29",
+  "last_ok": "2026-12-30",
   "detail": ""
  },
  "Gordon Research Conferences": {
   "kind": "meeting",
   "url": "https://www.grc.org/find-a-conference/?range=current",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 776,
-  "kept": 12,
+  "kept": 6,
   "state": "ok",
   "detail": ""
  },
  "Keystone Symposia": {
   "kind": "meeting",
   "url": "https://www.keystonesymposia.org/conferences/conference-listing",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 100,
   "kept": 8,
   "state": "ok",
@@ -110,8 +110,8 @@
  "Pediatric Research": {
   "kind": "journal",
   "url": "https://www.nature.com/pr/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 62,
   "kept": 4,
   "state": "ok",
@@ -120,8 +120,8 @@
  "Experimental & Molecular Medicine (EMM)": {
   "kind": "journal",
   "url": "https://www.nature.com/emm/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 39,
   "kept": 3,
   "state": "ok",
@@ -130,8 +130,8 @@
  "Cellular & Molecular Immunology": {
   "kind": "journal",
   "url": "https://www.nature.com/cmi/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 8,
   "kept": 0,
   "state": "ok",
@@ -140,8 +140,8 @@
  "Signal Transduction and Targeted Therapy": {
   "kind": "journal",
   "url": "https://www.nature.com/sigtrans/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 1,
   "kept": 0,
   "state": "ok",
@@ -150,8 +150,8 @@
  "Communications Biology": {
   "kind": "journal",
   "url": "https://www.nature.com/commsbio/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 245,
   "kept": 6,
   "state": "ok",
@@ -160,8 +160,8 @@
  "Nature Communications": {
   "kind": "journal",
   "url": "https://www.nature.com/ncomms/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 480,
   "kept": 8,
   "state": "partial",
@@ -170,8 +170,8 @@
  "Bioactive Materials": {
   "kind": "journal",
   "url": "https://www.keaipublishing.com/en/journals/bioactive-materials/call-for-papers/",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 2,
   "kept": 2,
   "state": "ok",
@@ -180,7 +180,7 @@
  "Smart Materials in Medicine": {
   "kind": "journal",
   "url": "https://www.keaipublishing.com/en/journals/smart-materials-in-medicine/call-for-papers/",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "last_ok": null,
   "read": 0,
   "kept": 0,
@@ -190,8 +190,8 @@
  "Nature Nanotechnology": {
   "kind": "journal",
   "url": "https://www.nature.com/nnano/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 59,
   "kept": 0,
   "state": "ok",
@@ -200,8 +200,8 @@
  "Nature Biomedical Engineering": {
   "kind": "journal",
   "url": "https://www.nature.com/natbiomedeng/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 27,
   "kept": 5,
   "state": "ok",
@@ -210,8 +210,8 @@
  "npj Regenerative Medicine": {
   "kind": "journal",
   "url": "https://www.nature.com/npjregenmed/collections",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 16,
   "kept": 5,
   "state": "ok",
@@ -220,8 +220,8 @@
  "Biomaterials Science (RSC 블로그)": {
   "kind": "journal",
   "url": "https://blogs.rsc.org/bm/feed/",
-  "checked": "2026-12-29",
-  "last_ok": "2026-12-29",
+  "checked": "2026-12-30",
+  "last_ok": "2026-12-30",
   "read": 10,
   "kept": 0,
   "state": "ok",

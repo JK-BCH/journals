@@ -18,6 +18,7 @@ D:\Litdb\.venv\Scripts\python.exe build.py     # index.html 생성
 | `conferences.yaml` | 학회 날짜와 마감. 공식 페이지에서 확인한 값만 직접 적는다 |
 | `journals.yaml` | 추적할 저널과 관심 키워드 |
 | `manual.yaml` | 메일로 받은 소식을 직접 추가 |
+| `impact_factors.yaml` | IF 표. `python update_if.py <JCR 엑셀> <연도>`로 만든다(`openpyxl` 필요) |
 | `collect.py` | 수집 → `data/` |
 | `build.py`, `template.html` | `index.html` 생성 |
 

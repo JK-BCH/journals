@@ -186,6 +186,58 @@ def keystone(m):
 MEETINGS = {"grc": grc, "keystone": keystone}
 
 
+# 회의 상세 페이지의 마감일. 형식을 못 알아보면 None, 아직 발표 전이면 [].
+# kind=abstract는 발표와 관련된 마감이다. Gordon은 참가 신청 마감만 있어 그것을 쓴다.
+
+def us_date(text):
+    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def grc_deadlines(text):
+    rows = []
+    for label, pattern in (("구두 발표 신청", r"oral presentation should submit their application by (\w+ \d+, \d{4})"),
+                           ("참가 신청", r"Applications for this meeting must be submitted by (\w+ \d+, \d{4})")):
+        m = re.search(pattern, text)
+        if m and us_date(m[1]):
+            rows.append({"label": label, "date": us_date(m[1]), "kind": "abstract"})
+    return rows or None
+
+
+def keystone_deadlines(text):
+    rows, found = [], False
+    text = text.partition("Important deadlines")[2]
+    for name, label, kind in (("Short Talk Abstract", "구두 발표 초록", "abstract"), ("Poster Abstract", "포스터 초록", "abstract"),
+                              ("Scholarship", "장학금", "other"), ("Early Registration", "조기등록", "other")):
+        m = re.search(name + r"(?: \(passed\))? (?:(\w+ \d+, \d{4})|Not yet available)", text)
+        found = found or bool(m)
+        if m and m[1] and us_date(m[1]):
+            rows.append({"label": label, "date": us_date(m[1]), "kind": kind})
+    return rows if found else None
+
+
+DEADLINES = {"grc": grc_deadlines, "keystone": keystone_deadlines}
+
+
+def add_deadlines(rows, spec, store):
+    """회의마다 상세 페이지를 읽어 마감일을 붙인다. 못 읽으면 전에 읽은 값을 두고, 못 읽은 수를 돌려준다."""
+    old = {m["url"]: m.get("deadlines") for m in store.values()}
+    missed = 0
+    for r in rows:
+        try:
+            r["deadlines"] = DEADLINES[spec["type"]](clean(get(r["url"])))
+        except (Blocked, requests.RequestException):
+            r["deadlines"] = None
+        if r["deadlines"] is None:
+            missed += 1
+            r["deadlines"] = old.get(r["url"])
+    return missed
+
+
 def load(name, default):
     path = DATA / name
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
@@ -228,10 +280,13 @@ def run(source, kind, fn, spec, store, status, keep):
         else:
             live = [r for r in rows if r.pop("open", True) and (r.get("deadline") or "9") >= TODAY]
             kept = [r for r in live if r["title"] and keep(r)]
+            missed = add_deadlines(kept, spec, store) if kind == "meeting" else 0
             merge(store, kept, source, capped, not prev.get("last_ok"))
             entry.update(last_ok=TODAY, read=len(rows), kept=len(kept))
             if capped:
                 entry.update(state="partial", detail=f"앞 {MAX_PAGES}페이지까지만 읽음")
+            if missed:
+                entry.update(state="partial", detail=f"{len(kept)}개 중 {missed}개 회의의 마감일을 읽지 못함")
     except Blocked as e:
         entry.update(state="blocked", detail=str(e))
     except Exception as e:

@@ -6,9 +6,16 @@
   "end": "2027-08-06",
   "place": "Ventura Beach Marriott, Ventura, California",
   "summary": "Bridging the Gap Between the Bench and Commercialization",
+  "deadlines": [
+   {
+    "label": "참가 신청",
+    "date": "2027-07-04",
+    "kind": "abstract"
+   }
+  ],
   "id": "b1dd6385dfee",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -21,9 +28,21 @@
   "end": "2027-08-01",
   "place": "Ventura Beach Marriott, Ventura, California",
   "summary": "Engineering Biomaterials for Precision Medicine",
+  "deadlines": [
+   {
+    "label": "구두 발표 신청",
+    "date": "2027-04-25",
+    "kind": "abstract"
+   },
+   {
+    "label": "참가 신청",
+    "date": "2027-07-03",
+    "kind": "abstract"
+   }
+  ],
   "id": "a3132a539a0d",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -36,9 +55,16 @@
   "end": "2027-08-27",
   "place": "Waterville Valley, Waterville Valley, New Hampshire",
   "summary": "Reprogramming the Lung in Development, Disease and Repair-Regeneration",
+  "deadlines": [
+   {
+    "label": "참가 신청",
+    "date": "2027-07-25",
+    "kind": "abstract"
+   }
+  ],
   "id": "681af6dc7715",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -51,9 +77,21 @@
   "end": "2027-08-22",
   "place": "Waterville Valley, Waterville Valley, New Hampshire",
   "summary": "Signaling Intersections in Lung Development and Disease",
+  "deadlines": [
+   {
+    "label": "구두 발표 신청",
+    "date": "2027-05-16",
+    "kind": "abstract"
+   },
+   {
+    "label": "참가 신청",
+    "date": "2027-07-24",
+    "kind": "abstract"
+   }
+  ],
   "id": "87be0c5f20f0",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -66,9 +104,16 @@
   "end": "2027-07-02",
   "place": "Colby-Sawyer College, New London, New Hampshire",
   "summary": "Programming Regeneration: Biological Principles, Clinical Challenges, and Engineering Strategies",
+  "deadlines": [
+   {
+    "label": "참가 신청",
+    "date": "2027-05-30",
+    "kind": "abstract"
+   }
+  ],
   "id": "8e00f6afe964",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -81,9 +126,21 @@
   "end": "2027-06-27",
   "place": "Colby-Sawyer College, New London, New Hampshire",
   "summary": "Repair and Regeneration: Biological Foundations, Clinical Realities, and Engineered Solutions",
+  "deadlines": [
+   {
+    "label": "구두 발표 신청",
+    "date": "2027-03-21",
+    "kind": "abstract"
+   },
+   {
+    "label": "참가 신청",
+    "date": "2027-05-29",
+    "kind": "abstract"
+   }
+  ],
   "id": "e8ca7f18fb84",
   "source": "Gordon Research Conferences",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -96,9 +153,31 @@
   "end": "2027-01-14",
   "place": "Fairmont Banff Springs, Banff, AB, Canada",
   "summary": "",
+  "deadlines": [
+   {
+    "label": "구두 발표 초록",
+    "date": "2026-09-15",
+    "kind": "abstract"
+   },
+   {
+    "label": "포스터 초록",
+    "date": "2026-12-21",
+    "kind": "abstract"
+   },
+   {
+    "label": "장학금",
+    "date": "2026-09-15",
+    "kind": "other"
+   },
+   {
+    "label": "조기등록",
+    "date": "2026-11-12",
+    "kind": "other"
+   }
+  ],
   "id": "b0502b82d6a7",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -111,9 +190,31 @@
   "end": "2027-02-24",
   "place": "Fairmont Monte Carlo, Monte Carlo, Monaco",
   "summary": "",
+  "deadlines": [
+   {
+    "label": "구두 발표 초록",
+    "date": "2026-11-10",
+    "kind": "abstract"
+   },
+   {
+    "label": "포스터 초록",
+    "date": "2027-01-29",
+    "kind": "abstract"
+   },
+   {
+    "label": "장학금",
+    "date": "2026-11-10",
+    "kind": "other"
+   },
+   {
+    "label": "조기등록",
+    "date": "2026-12-21",
+    "kind": "other"
+   }
+  ],
   "id": "2dd945fe787e",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -126,9 +227,31 @@
   "end": "2027-03-04",
   "place": "Keystone Resort, Keystone, CO, United States",
   "summary": "",
+  "deadlines": [
+   {
+    "label": "구두 발표 초록",
+    "date": "2026-11-04",
+    "kind": "abstract"
+   },
+   {
+    "label": "포스터 초록",
+    "date": "2027-02-09",
+    "kind": "abstract"
+   },
+   {
+    "label": "장학금",
+    "date": "2026-11-04",
+    "kind": "other"
+   },
+   {
+    "label": "조기등록",
+    "date": "2026-12-30",
+    "kind": "other"
+   }
+  ],
   "id": "21b61dc3bb8e",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -141,9 +264,31 @@
   "end": "2027-03-18",
   "place": "INEC Killarney Convention Centre, Killarney, Ireland",
   "summary": "",
+  "deadlines": [
+   {
+    "label": "구두 발표 초록",
+    "date": "2026-11-18",
+    "kind": "abstract"
+   },
+   {
+    "label": "포스터 초록",
+    "date": "2027-02-23",
+    "kind": "abstract"
+   },
+   {
+    "label": "장학금",
+    "date": "2026-11-18",
+    "kind": "other"
+   },
+   {
+    "label": "조기등록",
+    "date": "2027-01-14",
+    "kind": "other"
+   }
+  ],
   "id": "a834d23a84dc",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -156,9 +301,10 @@
   "end": "2028-02-16",
   "place": "Fairmont Monte Carlo, Monte Carlo, Monaco",
   "summary": "",
+  "deadlines": [],
   "id": "2b601c90699a",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -171,9 +317,10 @@
   "end": "2028-02-17",
   "place": "Fairmont Banff Springs, Banff, AB, Canada",
   "summary": "",
+  "deadlines": [],
   "id": "f6bd04491fa1",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -186,9 +333,10 @@
   "end": "2028-02-24",
   "place": "Fairmont Banff Springs, Banff, AB, Canada",
   "summary": "",
+  "deadlines": [],
   "id": "e36be9d72bb6",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
@@ -201,9 +349,10 @@
   "end": "2028-03-02",
   "place": "Village at Breckenridge, Breckenridge, CO, United States",
   "summary": "",
+  "deadlines": [],
   "id": "afbae5ba33a8",
   "source": "Keystone Symposia",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "closed": false,
   "first_seen": "2026-12-29",
   "baseline": true,
